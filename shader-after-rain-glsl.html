@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>After the Rain · GLSL — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    #rain-glsl { position: fixed; inset: 0; width: 100%; height: 100%; }
+    .rain-glsl .nav { background: linear-gradient(#121b25b3, transparent); }
+    body.rain-glsl .page-header {
+      inset: auto auto max(20px, env(safe-area-inset-bottom)) clamp(20px, 4vw, 56px);
+      transform: none;
+      text-align: left;
+      text-shadow: 0 1px 9px #0e151bcc;
+    }
+    .rain-glsl .overlay-title { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 48px); animation: none; }
+    .rain-glsl .page-back { margin: 0; background: #172028da; }
+    body.rain-glsl .ctrl-panel { left: auto; right: clamp(16px, 2vw, 24px); bottom: 80px; }
+  </style>
+  <script type="module" crossorigin src="/assets/nav-RkTrICEv.js"></script>
+  <script type="module" crossorigin src="/assets/controls-CuNLE7HH.js"></script>
+  <script type="module" crossorigin src="/assets/after-rain-glsl-DLN3eOvp.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+</head>
+<body class="scene-refined rain-glsl">
+  <canvas id="rain-glsl" aria-label="Wet cobblestones reflecting an arched window"></canvas>
+  <div id="site-nav"></div>
+
+  <div class="page-header">
+    <h1 class="overlay-title">After the Rain · GLSL</h1>
+    <p class="shader-description">A single fragment shader builds cobbles from Voronoi cells and calculates the window reflection across the ripples.</p>
+    <p id="rain-glsl-status" hidden>WebGL 2 is required to render this shader.</p>
+    <a href="/shaders.html" class="btn-ghost-pill page-back">← BACK TO GALLERY</a>
+  </div>
+
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">CONTROLS</div>
+  </div>
+
+</body>
+</html>

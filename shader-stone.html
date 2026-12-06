@@ -3,24 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stone Wall — VFX Artist</title>
+  <title>After the Rain — VFX Artist</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="module" crossorigin src="/assets/shader-stone-CwQFZ0cp.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/three.module-fZPIk1lc.js">
+  <style>
+    .rain-stone .nav { background: linear-gradient(#121b25b3, transparent); }
+    body.rain-stone .page-header {
+      inset: auto auto max(20px, env(safe-area-inset-bottom)) clamp(20px, 4vw, 56px);
+      transform: none;
+      text-align: left;
+      text-shadow: 0 1px 9px #0e151bcc;
+    }
+    .rain-stone .overlay-title { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 48px); animation: none; }
+    .rain-stone .page-back { margin: 0; background: #172028da; }
+    body.rain-stone .ctrl-panel { left: auto; right: clamp(16px, 2vw, 24px); bottom: 80px; }
+  </style>
+  <script type="module" crossorigin src="/assets/shader-stone-8B-zUQrN.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-RkTrICEv.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-FbeUjOCy.js">
   <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
-  <link rel="modulepreload" crossorigin href="/assets/stone-DuOB4GZ7.js">
-  <link rel="stylesheet" crossorigin href="/assets/three-B2fIK0ir.css">
+  <link rel="modulepreload" crossorigin href="/assets/stone-kqAeyVuD.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
 </head>
-<body class="scene-refined">
+<body class="scene-refined rain-stone">
   <div id="site-nav"></div>
 
   <div class="page-header">
-    <h1 class="overlay-title" style="font-size: clamp(24px, 5vw, 48px);">STONE WALL</h1>
-    <p class="overlay-subtitle">Voronoi cobblestone with bump &amp; specular</p>
+    <h1 class="overlay-title">After the Rain</h1>
+    <p class="shader-description">A fully procedural Three.js scene. Every cobblestone is an instance of the same mesh, with an outline shaped by its neighbours.</p>
     <a href="/shaders.html" class="btn-ghost-pill page-back">← BACK TO GALLERY</a>
   </div>
 
-  <div class="ctrl-panel" id="ctrl-panel">
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
     <div class="ctrl-panel-title">CONTROLS</div>
   </div>
 

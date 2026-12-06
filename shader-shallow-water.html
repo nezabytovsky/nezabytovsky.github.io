@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shallow Water — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    .scene-shallows .nav { background: linear-gradient(#082725a3, transparent); }
+    .scene-shallows .page-header {
+      inset: auto auto 30px clamp(20px, 4vw, 56px);
+      transform: none;
+      text-align: left;
+      text-shadow: 0 1px 9px #102e2cd9;
+    }
+    .scene-shallows .overlay-title { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 48px); animation: none; }
+    .scene-shallows .page-back { margin: 0; background: #102e2cc9; }
+    .scene-shallows .ctrl-panel { left: auto; right: 24px; bottom: 80px; }
+    @media (max-width: 768px) {
+      body.scene-shallows .page-header { inset: auto auto max(16px, env(safe-area-inset-bottom)) 20px; }
+      .scene-shallows .ctrl-panel { right: 16px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/shader-shallow-water-B-17lWcQ.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-RkTrICEv.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-FbeUjOCy.js">
+  <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
+  <link rel="modulepreload" crossorigin href="/assets/shallow-water-CD0DVt9I.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+</head>
+<body class="scene-refined scene-shallows">
+  <div id="site-nav"></div>
+  <div class="page-header">
+    <h1 class="overlay-title">Shallow Water</h1>
+    <p class="shader-description">The shader refracts sunlight through the waves and draws brighter caustics where the rays converge on the bed.</p>
+    <p id="water-status" hidden>WebGL 2 is required to render the water.</p>
+    <a href="/shaders.html" class="btn-ghost-pill page-back">← Back to gallery</a>
+  </div>
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">Controls</div>
+  </div>
+</body>
+</html>

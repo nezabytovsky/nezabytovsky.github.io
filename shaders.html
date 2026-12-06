@@ -5,26 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shader Gallery — VFX Artist</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="module" crossorigin src="/assets/shaders-D_9KPdAc.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/three.module-fZPIk1lc.js">
-  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-B9p6S77f.js">
-  <link rel="modulepreload" crossorigin href="/assets/fence-BVi4Yhb7.js">
-  <link rel="modulepreload" crossorigin href="/assets/flow-ZLreNrvO.js">
-  <link rel="modulepreload" crossorigin href="/assets/flower-CQngck6I.js">
-  <link rel="modulepreload" crossorigin href="/assets/fractal-C4jJ8Ytm.js">
-  <link rel="modulepreload" crossorigin href="/assets/grass-BnCUeXv9.js">
-  <link rel="modulepreload" crossorigin href="/assets/lava-DsBmjGCw.js">
-  <link rel="modulepreload" crossorigin href="/assets/raymarch-CAPp2Sgk.js">
-  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-Ba-n6KCg.js">
-  <link rel="modulepreload" crossorigin href="/assets/stone-DuOB4GZ7.js">
-  <link rel="stylesheet" crossorigin href="/assets/three-B2fIK0ir.css">
+  <script type="module" crossorigin src="/assets/shaders-BlrQfL0G.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-RkTrICEv.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-FbeUjOCy.js">
+  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-t7adsbDQ.js">
+  <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
+  <link rel="modulepreload" crossorigin href="/assets/after-rain-glsl-DLN3eOvp.js">
+  <link rel="modulepreload" crossorigin href="/assets/fence-BVMo0gFJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/flow-JA9f0PfY.js">
+  <link rel="modulepreload" crossorigin href="/assets/flower-owCO-YAO.js">
+  <link rel="modulepreload" crossorigin href="/assets/fractal-Dlyz8D5m.js">
+  <link rel="modulepreload" crossorigin href="/assets/grass-DoVd8yv9.js">
+  <link rel="modulepreload" crossorigin href="/assets/lava-BqYrRW5n.js">
+  <link rel="modulepreload" crossorigin href="/assets/mint-picket-Dzzzm7PN.js">
+  <link rel="modulepreload" crossorigin href="/assets/raymarch-C_qKumnT.js">
+  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-D9ogHczk.js">
+  <link rel="modulepreload" crossorigin href="/assets/shallow-water-CD0DVt9I.js">
+  <link rel="modulepreload" crossorigin href="/assets/stone-kqAeyVuD.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
 </head>
 <body style="overflow-y: auto; background: #050510;">
   <div id="site-nav"></div>
 
   <div style="position: relative; z-index: 5; padding: 120px var(--spacing-xxl) 0; text-align: center;">
     <h1 style="font-family: var(--font-display); font-size: clamp(24px, 4vw, 44px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--on-primary); margin-bottom: var(--spacing-xs);">SHADER GALLERY</h1>
-    <p style="font-family: var(--font-body); font-size: 13px; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-huge);">INTERACTIVE GLSL SHADERS — OPEN A SCENE AND TWEAK UNIFORMS IN REAL TIME</p>
+    <p style="font-family: var(--font-body); font-size: 13px; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-huge);">Each scene is generated procedurally. Techniques range from single fragment shaders to multi-pass lighting and instanced meshes.</p>
   </div>
 
   <div class="fx-grid">
@@ -33,7 +38,7 @@
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
         <div class="fx-card-title">LAVA SHADER</div>
-        <div class="fx-card-desc">Domain-warped FBM height field with crack glow &amp; subsurface</div>
+        <div class="fx-card-desc">Warped noise shapes the crust. Two scales of ridged noise define the glowing cracks.</div>
       </div>
     </a>
     <a class="fx-card" href="/shader-grass.html">
@@ -41,15 +46,31 @@
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
         <div class="fx-card-title">GRASS FIELD</div>
-        <div class="fx-card-desc">Multi-layer blade SDF with wind animation</div>
+        <div class="fx-card-desc">Signed distance fields shape the grass blades. Animated noise sets the wind direction.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-shallow-water.html">
+      <canvas id="pv-shallow"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">SHALLOW WATER</div>
+        <div class="fx-card-desc">The shader refracts sunlight through the waves and draws brighter caustics where the rays converge on the bed.</div>
       </div>
     </a>
     <a class="fx-card" href="/shader-stone.html">
       <canvas id="pv-st"></canvas>
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
-        <div class="fx-card-title">STONE WALL</div>
-        <div class="fx-card-desc">Voronoi cobblestone with bump &amp; specular</div>
+        <div class="fx-card-title">AFTER THE RAIN</div>
+        <div class="fx-card-desc">A fully procedural Three.js scene. Every cobblestone is an instance of the same mesh, with an outline shaped by its neighbours.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-after-rain-glsl.html">
+      <canvas id="rain-glsl"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">AFTER THE RAIN · GLSL</div>
+        <div class="fx-card-desc">A single fragment shader builds cobbles from Voronoi cells and calculates the window reflection across the ripples.</div>
       </div>
     </a>
     <a class="fx-card" href="/shader-fence.html">
@@ -57,7 +78,15 @@
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
         <div class="fx-card-title">WOOD FENCE</div>
-        <div class="fx-card-desc">Procedural boards with grain, cracks &amp; chevron joints</div>
+        <div class="fx-card-desc">A procedural fence with variations in plank height, thickness and cut angle. The shader generates the grain on each board.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-mint-picket.html">
+      <canvas id="pv-mint"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">MINT PICKET</div>
+        <div class="fx-card-desc">Paint chips follow the wood grain. The shader blends four leaf masks to animate the shadow.</div>
       </div>
     </a>
     <a class="fx-card" href="/shader-flow.html">
@@ -65,7 +94,7 @@
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
         <div class="fx-card-title">NOISE FLOW FIELD</div>
-        <div class="fx-card-desc">GPU-accelerated particle flow through curl-noise — vertex shader</div>
+        <div class="fx-card-desc">Curl noise drives particle motion in the vertex shader. Additive blending makes overlapping particles brighter.</div>
       </div>
     </a>
   </div>
