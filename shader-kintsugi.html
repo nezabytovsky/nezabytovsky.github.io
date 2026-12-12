@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kintsugi — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    body.kintsugi { background: #101318; }
+    body.kintsugi .nav { background: linear-gradient(#0b10174d, transparent); }
+    body.kintsugi .technique { color: #efc783; }
+    body.kintsugi .page-header::before { background: none; }
+    .kintsugi .shader-description { max-width: 29ch; line-height: 1.55; }
+    .kintsugi .study-tools button { background: #10171fd9; }
+    .kintsugi .study-tools button:is(:hover,[aria-expanded=true]) { background: #f7e9ca; color: #211d19; }
+    #strike-target {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #aa5a04;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px #fff3da, inset 0 0 0 1px #fff3da;
+      pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .kintsugi .shader-description { max-width: none; }
+    }
+    @media (max-width: 430px) {
+      .kintsugi .study-tools button { padding: 0 clamp(6px, 2.45vw, 11px); font-size: 12px; }
+      .kintsugi .study-tools:not([hidden]) { gap: 5px; }
+    }
+    @media (max-aspect-ratio: 7/5) and (max-height: 780px) {
+      .kintsugi .technique { display: none; }
+    }
+    @media (max-width: 768px) and (min-aspect-ratio: 7/10) {
+      .kintsugi .technique, .kintsugi .shader-description { display: none; }
+      body.kintsugi .page-header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/nav-BhTfrHFV.js"></script>
+  <script type="module" crossorigin src="/assets/controls-CuNLE7HH.js"></script>
+  <script type="module" crossorigin src="/assets/ink-paper-C0YYIM4R.js"></script>
+  <script type="module" crossorigin src="/assets/studies-CQtGWUyH.js"></script>
+  <script type="module" crossorigin src="/assets/study-CuVkztBw.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+  <link rel="stylesheet" crossorigin href="/assets/study-Cu3emhx5.css">
+</head>
+<body class="scene-refined study kintsugi">
+  <canvas data-study="kintsugi" tabindex="0" aria-label="Kintsugi. Tap the porcelain to crack it, or aim with the arrow keys and press Enter. Move the pointer to shift the light."></canvas>
+  <span id="strike-target" hidden aria-hidden="true"></span>
+  <div id="site-nav"></div>
+  <main class="page-header">
+    <p class="technique">GLSL &nbsp; / &nbsp; Porcelain &amp; gold</p>
+    <h1 class="overlay-title">Kintsugi</h1>
+    <p class="shader-description">Tap the porcelain to crack it. Move the light across the gold.</p>
+    <p id="status" role="status" hidden>WebGL 2 is required to display this scene.</p>
+    <div class="btn-group">
+      <a href="/shaders.html" class="btn-ghost-pill page-back">← Gallery</a>
+      <a href="/shader-living-ink.html" class="study-next">Next · Living Ink →</a>
+    </div>
+  </main>
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">Shader settings</div>
+  </div>
+  <div class="study-tools" hidden>
+    <button type="button" id="clear" title="Remove all cracks and gold">Clear</button>
+    <button type="button" id="playback" title="Play or pause (Space)">Pause</button>
+    <button type="button" id="clean" title="Hide interface (H)">Hide UI</button>
+  </div>
+  <p id="restore-hint" hidden>Double-tap or press Esc to show controls</p>
+</body>
+</html>
