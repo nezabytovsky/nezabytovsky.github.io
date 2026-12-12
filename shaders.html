@@ -5,34 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shader Gallery — VFX Artist</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="module" crossorigin src="/assets/shaders-BlrQfL0G.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/nav-RkTrICEv.js">
-  <link rel="modulepreload" crossorigin href="/assets/three.module-FbeUjOCy.js">
-  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-t7adsbDQ.js">
+  <style>
+    .fx-card[hidden] { display: none; }
+    .fx-card:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .nav { background: linear-gradient(#050510ed, transparent); }
+  </style>
+  <script type="module" crossorigin src="/assets/shaders-zOSoxPZP.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-DKDTVjG9.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
+  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-CjbBVqSS.js">
   <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
   <link rel="modulepreload" crossorigin href="/assets/after-rain-glsl-DLN3eOvp.js">
-  <link rel="modulepreload" crossorigin href="/assets/fence-BVMo0gFJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/flow-JA9f0PfY.js">
-  <link rel="modulepreload" crossorigin href="/assets/flower-owCO-YAO.js">
-  <link rel="modulepreload" crossorigin href="/assets/fractal-Dlyz8D5m.js">
-  <link rel="modulepreload" crossorigin href="/assets/grass-DoVd8yv9.js">
-  <link rel="modulepreload" crossorigin href="/assets/lava-BqYrRW5n.js">
-  <link rel="modulepreload" crossorigin href="/assets/mint-picket-Dzzzm7PN.js">
-  <link rel="modulepreload" crossorigin href="/assets/raymarch-C_qKumnT.js">
-  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-D9ogHczk.js">
-  <link rel="modulepreload" crossorigin href="/assets/shallow-water-CD0DVt9I.js">
-  <link rel="modulepreload" crossorigin href="/assets/stone-kqAeyVuD.js">
+  <link rel="modulepreload" crossorigin href="/assets/studies-CbTj6Lav.js">
+  <link rel="modulepreload" crossorigin href="/assets/fence-CueEY3jT.js">
+  <link rel="modulepreload" crossorigin href="/assets/flower-nKARq4nv.js">
+  <link rel="modulepreload" crossorigin href="/assets/fractal-BfSiLCdU.js">
+  <link rel="modulepreload" crossorigin href="/assets/grass-C8xPaz2u.js">
+  <link rel="modulepreload" crossorigin href="/assets/ink-DSs9LIGP.js">
+  <link rel="modulepreload" crossorigin href="/assets/lava-h3ht7yjI.js">
+  <link rel="modulepreload" crossorigin href="/assets/mint-picket-CjOv41Gr.js">
+  <link rel="modulepreload" crossorigin href="/assets/raymarch-LKshqFxR.js">
+  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-9bjEIdnJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/shallow-water-DGcEntDg.js">
+  <link rel="modulepreload" crossorigin href="/assets/stone-C5necamn.js">
   <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
 </head>
 <body style="overflow-y: auto; background: #050510;">
   <div id="site-nav"></div>
 
-  <div style="position: relative; z-index: 5; padding: 120px var(--spacing-xxl) 0; text-align: center;">
+  <div style="position: relative; z-index: 5; padding: clamp(100px, 12vh, 120px) var(--spacing-xxl) 0; text-align: center;">
     <h1 style="font-family: var(--font-display); font-size: clamp(24px, 4vw, 44px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--on-primary); margin-bottom: var(--spacing-xs);">SHADER GALLERY</h1>
-    <p style="font-family: var(--font-body); font-size: 13px; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-huge);">Each scene is generated procedurally. Techniques range from single fragment shaders to multi-pass lighting and instanced meshes.</p>
+    <p style="font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-xxl);">Aurora Fjord and Koi Pond each run in a single GLSL fragment shader, without models or textures.</p>
   </div>
 
   <div class="fx-grid">
+    <a class="fx-card" href="/shader-aurora.html">
+      <canvas data-study="aurora"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">Aurora Fjord</div>
+        <div class="fx-card-desc">Folded ribbons of light drift over the mountains. Ripples bend their reflection in the fjord.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-prism.html" hidden>
+      <canvas data-study="prism"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">Prism Knot</div>
+        <div class="fx-card-desc">Ray marching traces a glass knot. Refraction splits white light into bands of colour.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-koi.html">
+      <canvas data-study="koi"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">Koi Pond</div>
+        <div class="fx-card-desc">Tap or drag across the pond. Waves bend the light and the koi dart away from your touch.</div>
+      </div>
+    </a>
     <a class="fx-card" href="/shader-lava.html">
       <canvas id="pv-la"></canvas>
       <span class="fx-card-cta">OPEN →</span>
@@ -89,12 +119,12 @@
         <div class="fx-card-desc">Paint chips follow the wood grain. The shader blends four leaf masks to animate the shadow.</div>
       </div>
     </a>
-    <a class="fx-card" href="/shader-flow.html">
-      <canvas id="pv-fl"></canvas>
+    <a class="fx-card" href="/shader-ink.html">
+      <canvas id="pv-ink"></canvas>
       <span class="fx-card-cta">OPEN →</span>
       <div class="fx-card-overlay">
-        <div class="fx-card-title">NOISE FLOW FIELD</div>
-        <div class="fx-card-desc">Curl noise drives particle motion in the vertex shader. Additive blending makes overlapping particles brighter.</div>
+        <div class="fx-card-title">INK ON PAPER</div>
+        <div class="fx-card-desc">Paper fibres steer the spread of wet ink. Each pass carries pigment forward from the previous one.</div>
       </div>
     </a>
   </div>

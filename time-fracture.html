@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Fracture — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="module" crossorigin src="/assets/time-fracture-BI3ED9Ge.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-DKDTVjG9.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
+  <link rel="modulepreload" crossorigin href="/assets/time-fracture-BYX5b2d4.js">
+  <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+  <link rel="stylesheet" crossorigin href="/assets/time-fracture-CN7d0Kc5.css">
+</head>
+<body class="scene-refined">
+  <div id="site-nav"></div>
+  <canvas id="fracture" aria-label="A glass butterfly shattering and reassembling inside a sphere of reversed time"></canvas>
+
+  <header class="fracture-caption">
+    <a href="/particles.html">← Particles</a>
+    <h1>Time Fracture</h1>
+    <p id="instructions">Move to rewind · Hold to expand<span> · Scroll to resize</span></p>
+  </header>
+
+  <div class="fracture-tools" hidden>
+    <button id="restart" type="button">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5" />
+      </svg>
+      Restart
+    </button>
+    <button id="playback" type="button" aria-label="Pause" aria-keyshortcuts="Space">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z" />
+        <path class="play" d="M3 2v12l11-6z" />
+      </svg>
+    </button>
+  </div>
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">TIME FRACTURE</div>
+  </div>
+
+</body>
+</html>

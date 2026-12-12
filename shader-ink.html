@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ink on Paper — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    body.ink-study { background: #e9dfc9; }
+    .ink-study .nav { background: linear-gradient(#202222cc,transparent); }
+    body.ink-study .page-header { inset: auto auto max(18px,env(safe-area-inset-bottom)) clamp(16px,4vw,56px); transform: none; text-align: left; }
+    .ink-study .page-header .overlay-title { color: #242d40; margin: 0 0 6px; font-size: clamp(24px,3.4vw,48px); animation: none; }
+    .ink-study .shader-description { color: #343643; text-shadow: none; margin: 0 0 12px; }
+    .ink-study .page-back { margin: 0; background: #252c39; }
+    .ink-study canvas { touch-action: none; cursor: crosshair; }
+    #ink-hint {
+      position: fixed; z-index: 1; left: 70%; top: 29%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: .55em; white-space: nowrap;
+      padding: .5em .85em; border-radius: 2em; background: #f5efdfed; color: #333949;
+      font: 500 14px/1.35 var(--font-body); pointer-events: none;
+    }
+    #ink-hint::before {
+      content: ''; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%;
+      background: radial-gradient(circle, currentColor 1.4px, transparent 2px);
+    }
+    #ink-hint[hidden] { display: none; }
+    @media (max-width: 600px) { #ink-hint { left: 50%; } }
+    body.ink-study .ctrl-panel { left: auto; right: 20px; bottom: 80px; }
+    .ink-study #clean-paper { margin: 16px 0 0; }
+  </style>
+  <script type="module" crossorigin src="/assets/shader-ink-CmYiuU3c.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-DKDTVjG9.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
+  <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
+  <link rel="modulepreload" crossorigin href="/assets/ink-DSs9LIGP.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+</head>
+<body class="scene-refined ink-study">
+  <div id="site-nav"></div>
+  <div class="page-header">
+    <h1 class="overlay-title">Ink on Paper</h1>
+    <p class="shader-description">Paper fibres steer the spread of wet ink.</p>
+    <p id="ink-status" hidden>WebGL 2 is required to render the ink.</p>
+    <a href="/shaders.html" class="btn-ghost-pill page-back">← Back to gallery</a>
+  </div>
+  <p id="ink-hint" hidden>Click the paper to add ink</p>
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">Controls</div>
+  </div>
+</body>
+</html>
