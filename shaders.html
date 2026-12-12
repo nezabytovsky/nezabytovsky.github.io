@@ -11,24 +11,25 @@
     .fx-card:focus-visible { outline: 2px solid white; outline-offset: 4px; }
     .nav { background: linear-gradient(#050510ed, transparent); }
   </style>
-  <script type="module" crossorigin src="/assets/shaders-CEha_kpZ.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/nav-yF02J63A.js">
-  <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
-  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-CjbBVqSS.js">
+  <script type="module" crossorigin src="/assets/shaders-CyI40RMt.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-tIiNhZWp.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-dOS8uL68.js">
+  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-CUWOAiKx.js">
   <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
   <link rel="modulepreload" crossorigin href="/assets/after-rain-glsl-DLN3eOvp.js">
-  <link rel="modulepreload" crossorigin href="/assets/studies-CbTj6Lav.js">
-  <link rel="modulepreload" crossorigin href="/assets/fence-CueEY3jT.js">
-  <link rel="modulepreload" crossorigin href="/assets/flower-nKARq4nv.js">
-  <link rel="modulepreload" crossorigin href="/assets/fractal-BfSiLCdU.js">
-  <link rel="modulepreload" crossorigin href="/assets/grass-C8xPaz2u.js">
-  <link rel="modulepreload" crossorigin href="/assets/ink-V8STVgwu.js">
-  <link rel="modulepreload" crossorigin href="/assets/lava-h3ht7yjI.js">
-  <link rel="modulepreload" crossorigin href="/assets/mint-picket-CjOv41Gr.js">
-  <link rel="modulepreload" crossorigin href="/assets/raymarch-LKshqFxR.js">
-  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-9bjEIdnJ.js">
-  <link rel="modulepreload" crossorigin href="/assets/shallow-water-DGcEntDg.js">
-  <link rel="modulepreload" crossorigin href="/assets/stone-C5necamn.js">
+  <link rel="modulepreload" crossorigin href="/assets/ink-paper-C0YYIM4R.js">
+  <link rel="modulepreload" crossorigin href="/assets/studies-EB2Mkzhg.js">
+  <link rel="modulepreload" crossorigin href="/assets/fence-DpLaNG2r.js">
+  <link rel="modulepreload" crossorigin href="/assets/flower-s1SwxTRt.js">
+  <link rel="modulepreload" crossorigin href="/assets/fractal-B8BseeJX.js">
+  <link rel="modulepreload" crossorigin href="/assets/grass-CR2tasap.js">
+  <link rel="modulepreload" crossorigin href="/assets/ink-Djw09LsJ.js">
+  <link rel="modulepreload" crossorigin href="/assets/lava-Bhe70ytV.js">
+  <link rel="modulepreload" crossorigin href="/assets/mint-picket-NKk7LDLa.js">
+  <link rel="modulepreload" crossorigin href="/assets/raymarch-RWpzJIBO.js">
+  <link rel="modulepreload" crossorigin href="/assets/reaction-diffusion-X0k6zUu2.js">
+  <link rel="modulepreload" crossorigin href="/assets/shallow-water-BiCyVa6H.js">
+  <link rel="modulepreload" crossorigin href="/assets/stone-CuIIb3mo.js">
   <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
 </head>
 <body style="overflow-y: auto; background: #050510;">
@@ -36,7 +37,7 @@
 
   <div style="position: relative; z-index: 5; padding: clamp(100px, 12vh, 120px) var(--spacing-xxl) 0; text-align: center;">
     <h1 style="font-family: var(--font-display); font-size: clamp(24px, 4vw, 44px); font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--on-primary); margin-bottom: var(--spacing-xs);">SHADER GALLERY</h1>
-    <p style="font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-xxl);">Aurora Fjord and Koi Pond each run in a single GLSL fragment shader, without models or textures.</p>
+    <p style="font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--on-primary-mute); letter-spacing: 0.32px; margin-bottom: var(--spacing-xxl);">Living Ink, Aurora Fjord and Koi Pond each run in a single GLSL fragment shader, without models or textures.</p>
   </div>
 
   <div class="fx-grid">
@@ -62,6 +63,22 @@
       <div class="fx-card-overlay">
         <div class="fx-card-title">Koi Pond</div>
         <div class="fx-card-desc">Tap or drag across the pond. Waves bend the light and the koi dart away from your touch.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-living-ink.html">
+      <canvas data-study="living"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">Living Ink</div>
+        <div class="fx-card-desc">Mist drifts between ink-wash mountains. Tap the paper to grow a pine from a drop of ink.</div>
+      </div>
+    </a>
+    <a class="fx-card" href="/shader-ink.html">
+      <canvas id="pv-ink"></canvas>
+      <span class="fx-card-cta">OPEN →</span>
+      <div class="fx-card-overlay">
+        <div class="fx-card-title">INK ON PAPER</div>
+        <div class="fx-card-desc">Drag a brush across the paper or tap to drop ink. The wet pigment follows the fibres as it dries.</div>
       </div>
     </a>
     <a class="fx-card" href="/shader-lava.html">
@@ -118,14 +135,6 @@
       <div class="fx-card-overlay">
         <div class="fx-card-title">MINT PICKET</div>
         <div class="fx-card-desc">Paint chips follow the wood grain. The shader blends four leaf masks to animate the shadow.</div>
-      </div>
-    </a>
-    <a class="fx-card" href="/shader-ink.html">
-      <canvas id="pv-ink"></canvas>
-      <span class="fx-card-cta">OPEN →</span>
-      <div class="fx-card-overlay">
-        <div class="fx-card-title">INK ON PAPER</div>
-        <div class="fx-card-desc">Drag a brush across the paper or tap to drop ink. The wet pigment follows the fibres as it dries.</div>
       </div>
     </a>
   </div>
