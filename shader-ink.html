@@ -6,46 +6,84 @@
   <title>Ink on Paper — VFX Artist</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
-    body.ink-study { background: #e9dfc9; }
-    .ink-study .nav { background: linear-gradient(#202222cc,transparent); }
-    body.ink-study .page-header { inset: auto auto max(18px,env(safe-area-inset-bottom)) clamp(16px,4vw,56px); transform: none; text-align: left; }
-    .ink-study .page-header .overlay-title { color: #242d40; margin: 0 0 6px; font-size: clamp(24px,3.4vw,48px); animation: none; }
-    .ink-study .shader-description { color: #343643; text-shadow: none; margin: 0 0 12px; }
-    .ink-study .page-back { margin: 0; background: #252c39; }
+    body.ink-study { background: #f3eddd; color: #172436; }
+    .ink-study .nav { background: linear-gradient(#f4efdfeb, transparent); }
+    .ink-study .nav-logo { --shimmer-base: #172436; --shimmer-highlight: #839098; }
+    .ink-study .nav-links a { color: #3e4a53; text-shadow: 0 1px 5px #f3eddd; }
+    .ink-study .nav-links a:is(:hover, .active) { color: #0e1621; font-weight: 700; }
+    body.ink-study .page-header {
+      inset: auto auto max(24px,env(safe-area-inset-bottom)) clamp(20px,3.5vw,56px);
+      transform: none;
+      text-align: left;
+    }
+    .ink-study .page-header::before {
+      content: '';
+      position: absolute;
+      inset: -56px -90px -50px -70px;
+      background: radial-gradient(ellipse at 30% 70%, #f4efdfed, transparent 70%);
+      z-index: -1;
+    }
+    .ink-study .page-header .overlay-title { color: inherit; margin: 0 0 6px; font-size: clamp(24px,3.4vw,48px); animation: none; }
+    .ink-study .shader-description { width: auto; color: inherit; text-shadow: none; margin: 0 0 14px; }
+    .ink-study .page-back { margin: 0; color: white; background: #172436; padding: 14px 20px; font-size: 11px; }
+    .ink-study .page-back:hover { background: #344658; }
     .ink-study canvas { touch-action: none; cursor: crosshair; }
-    #ink-hint {
-      position: fixed; z-index: 1; left: 70%; top: 29%; transform: translateX(-50%);
-      display: flex; align-items: center; gap: .55em; white-space: nowrap;
-      padding: .5em .85em; border-radius: 2em; background: #f5efdfed; color: #333949;
-      font: 500 14px/1.35 var(--font-body); pointer-events: none;
+    #ink-tools:not([hidden]) {
+      position: fixed;
+      right: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      display: flex;
+      gap: 8px;
+      z-index: 12;
     }
-    #ink-hint::before {
-      content: ''; width: 9px; height: 9px; border: 1px solid currentColor; border-radius: 50%;
-      background: radial-gradient(circle, currentColor 1.4px, transparent 2px);
+    #ink-tools button {
+      position: static;
+      background: #faf6eaec;
+      border: 1px solid #17243645;
+      border-radius: var(--rounded-pill);
+      color: #172436;
+      font: 500 13px var(--font-body);
+      padding: 0 16px;
+      height: 44px;
+      cursor: pointer;
     }
-    #ink-hint[hidden] { display: none; }
-    @media (max-width: 600px) { #ink-hint { left: 50%; } }
-    body.ink-study .ctrl-panel { left: auto; right: 20px; bottom: 80px; }
-    .ink-study #clean-paper { margin: 16px 0 0; }
+    #ink-tools button:is(:hover,[aria-expanded=true]) { color: white; background: #172436; }
+    #ink-tools button:focus-visible { outline-color: #172436; }
+    body.ink-study .ctrl-panel { left: auto; right: 24px; bottom: 80px; width: min(320px, 100vw - 32px); }
+    .ink-study .ctrl-row input { min-width: 0; }
+    .ink-study .ctrl-row button { min-height: 32px; }
+    @media (max-width: 720px) {
+      body.ink-study .page-header { inset: auto 16px max(76px, env(safe-area-inset-bottom) + 56px) 16px; }
+      #ink-tools:not([hidden]) { left: 16px; right: auto; bottom: max(16px, env(safe-area-inset-bottom)); }
+      #ink-tools button { padding: 0 12px; }
+      body.ink-study .ctrl-panel { left: 16px; right: auto; bottom: max(72px, env(safe-area-inset-bottom) + 56px); }
+      .ink-study:has(.ctrl-panel:not([hidden])) .page-header { visibility: hidden; }
+    }
+    @media (max-height: 520px) {
+      .ink-study .shader-description { display: none; }
+    }
   </style>
-  <script type="module" crossorigin src="/assets/shader-ink-CmYiuU3c.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/nav-DKDTVjG9.js">
+  <script type="module" crossorigin src="/assets/shader-ink-Boc3hqcv.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-yF02J63A.js">
   <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
   <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
-  <link rel="modulepreload" crossorigin href="/assets/ink-DSs9LIGP.js">
+  <link rel="modulepreload" crossorigin href="/assets/ink-V8STVgwu.js">
   <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
 </head>
 <body class="scene-refined ink-study">
   <div id="site-nav"></div>
-  <div class="page-header">
+  <main class="page-header">
     <h1 class="overlay-title">Ink on Paper</h1>
-    <p class="shader-description">Paper fibres steer the spread of wet ink.</p>
+    <p class="shader-description">Drag to paint. Tap to drop ink.</p>
     <p id="ink-status" hidden>WebGL 2 is required to render the ink.</p>
-    <a href="/shaders.html" class="btn-ghost-pill page-back">← Back to gallery</a>
+    <a href="/shaders.html" class="btn-ghost-pill page-back">← Gallery</a>
+  </main>
+  <div id="ink-tools" hidden>
+    <button id="replay" type="button" title="Clear the paper and replay the brushstroke">Replay</button>
+    <button id="clean-paper" type="button">Clear paper</button>
   </div>
-  <p id="ink-hint" hidden>Click the paper to add ink</p>
   <div class="ctrl-panel" id="ctrl-panel" hidden>
-    <div class="ctrl-panel-title">Controls</div>
+    <div class="ctrl-panel-title">Shader settings</div>
   </div>
 </body>
 </html>

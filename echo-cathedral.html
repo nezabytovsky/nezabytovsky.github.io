@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echo Cathedral — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="module" crossorigin src="/assets/echo-cathedral-BKxNXQ8C.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-yF02J63A.js">
+  <link rel="modulepreload" crossorigin href="/assets/three.module-Bm6D79of.js">
+  <link rel="modulepreload" crossorigin href="/assets/echo-cathedral-DfIrpnw4.js">
+  <link rel="modulepreload" crossorigin href="/assets/controls-CuNLE7HH.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DsNebtVk.css">
+  <link rel="stylesheet" crossorigin href="/assets/echo-cathedral-OPqnPo2A.css">
+</head>
+<body class="scene-refined">
+  <div id="site-nav"></div>
+  <canvas id="echo" aria-label="A Gothic cathedral revealed by waves of light in the rain"></canvas>
+
+  <header class="echo-caption">
+    <a href="/particles.html">← Particles</a>
+    <h1>Echo Cathedral</h1>
+    <p id="instructions">Click or tap to reveal the cathedral · Layer notes to blend colors</p>
+  </header>
+
+  <div class="echo-tools" hidden>
+    <button id="demo" type="button" aria-pressed="false">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="play" d="M3 2v12l11-6z"/>
+        <rect class="stop" x="3" y="3" width="10" height="10" rx="1"/>
+      </svg>
+      Demo
+    </button>
+    <button id="sound" type="button" aria-label="Sound" aria-pressed="true" title="Mute sound">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 7h3l5-4v14l-5-4H2z" />
+        <path class="waves" d="M13 7a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12" />
+        <path class="mute" d="m13.5 8 4 4m0-4-4 4" />
+      </svg>
+    </button>
+  </div>
+  <div class="ctrl-panel" id="ctrl-panel" hidden>
+    <div class="ctrl-panel-title">ECHO CATHEDRAL</div>
+  </div>
+
+</body>
+</html>
