@@ -1,0 +1,1 @@
+import{t as e}from"./destruction-ClzY2LVX.js";export{e as createDestruction};

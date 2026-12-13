@@ -1,0 +1,1 @@
+import{t as e}from"./rings-YoFll6CV.js";export{e as createMagic};

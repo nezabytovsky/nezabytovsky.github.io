@@ -1,0 +1,1 @@
+import{t as e}from"./abyssal-giant-CqtLkYWf.js";export{e as createAbyssalGiant};

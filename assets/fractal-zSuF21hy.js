@@ -1,0 +1,1 @@
+import{t as e}from"./fractal-B9hjGvV5.js";export{e as createFractal};

@@ -1,0 +1,1 @@
+import{t as e}from"./ember-wind-5vVg71vj.js";export{e as createFire};

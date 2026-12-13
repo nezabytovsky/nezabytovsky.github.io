@@ -1,0 +1,1 @@
+import{t as e}from"./black-sun-Dj1xcHK0.js";export{e as createBlackSun};
