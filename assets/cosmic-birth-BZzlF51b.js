@@ -3,7 +3,7 @@ uniform float uTime, uAge, uMass, uRadius, uCore, uGlow, uDust, uScale;
 uniform float uHeat, uOcean, uBurst, uFlash;
 uniform vec2 uView;
 uniform vec4 uImpact;
-uniform vec3 uAxis, uWell;
+uniform vec3 uAxis;
 uniform mat3 uPlane, uSpin;
 const vec3 starDir = vec3(-.781,.51,.36);
 const vec3 ice = vec3(.34,.72,1.);
@@ -43,17 +43,6 @@ mat2 rotation(float a) {
 vec3 spinAround(vec3 v, vec3 axis, float angle) {
   float s=sin(angle), c=cos(angle);
   return v*c + cross(axis,v)*s + axis*(1.-c)*dot(axis,v);
-}
-float gravity(vec3 p) {
-  vec2 d = uWell.xy*(14.-p.z)/14. - p.xy;
-  return uWell.z/(1.+1.72*dot(d,d));
-}
-vec3 attract(vec3 p) {
-  vec2 d = uWell.xy*(14.-p.z)/14. - p.xy;
-  float g = gravity(p);
-  p.xy += (d*1.14 + vec2(-d.y,d.x)*.91) * g;
-  p.z += .51*g;
-  return p;
 }
 float shadow(vec3 p) {
   float t = max(0.,dot(-p,starDir));
@@ -237,7 +226,6 @@ void main() {
   float shock = exp(-24.*sq(impact)) + .61*exp(-168.*sq(impact-uImpact.w*1.41));
   color += ivory*uGlow*shock*exp(-7.*abs(uImpact.w));
   color *= 1.-.35*smoothstep(.33,1.8,vAge);
-  color += gravity(vWorld)*mix(ember,ice,earth)*.20;
   gl_FragColor = vec4(color+noise*.016,1.);
 #endif
 }
@@ -290,7 +278,7 @@ void main() {
   vWorld = p;
   gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.);
 }
-`,ee=`attribute vec4 aSeed;
+`,T=`attribute vec4 aSeed;
 varying vec4 vTint;
 #ifdef BOULDER
 varying vec3 vWorld, vRock;
@@ -334,7 +322,6 @@ vec3 orbit(float age, out float strength) {
   radius += ((l-.5)*.84 + 1.6*sq(a))*(1.-infall*(1.-capture));
 #endif
   vec3 p = uPlane * vec3(radius*cos(orbitAngle), height, radius*sin(orbitAngle));
-  p = attract(p);
   strength = smoothstep(.0,.44,radius)*mix(.45+.54*sq(cos(.5*wave)),.8,ageMass);
   // Absorbed grains stay gone even when the mantle shrinks during rupture.
   strength *= 1.-(1.-capture)*smoothstep(.88,1.,infall);
@@ -378,7 +365,6 @@ void main() {
   p = tide(dir*uRadius,life);
   p += life * (dir*(.21+1.63*c)+vec3(d-.5,a-.5,b-.5)*3.1);
   p += vec3(-.2,.37,0.)*life*life;
-  p = attract(p);
   size = .009+.026*d;
   intensity = smoothstep(.0,.28,life)*(1.-smoothstep(1.1,3.8,life));
   hue = mix(ember,ivory,d) + vec3(.24,.17,.1)*uFlash;
@@ -390,14 +376,13 @@ void main() {
 #endif
   p = orbit(delay,intensity);
   float radius = length(p);
-  float g = gravity(p);
   float warm = exp(-.72*max(0.,radius-uCore));
   float line = hash(aSeed.zw);
   hue = mix(mix(vec3(.329,.66,1.),vec3(.63,.48,.96),c),ivory,line);
   hue = mix(hue,mix(ember,ivory,c),smoothstep(.12,1.,warm));
   hue = mix(hue,vec3(.98,.64,.34), (1.-uMass)*exp(-radius*.47));
   hue += (1.42*warm+.71*sq(d))*ivory*(1.-.59*uMass);
-  hue += ice*g + uFlash*ember;
+  hue += uFlash*ember;
   intensity *= shadow(p)*(.36+.64*sq(d));
 #ifdef BOULDER
   float s = (.011+.101*pow(d,5.)) * (.61 + .46*a);
@@ -416,7 +401,7 @@ void main() {
   vec3 axis = normalize(cross(p,uPlane[1]));
   vec3 normal = normalize(cross(axis, cameraPosition-p));
   p += normal*position.y*(.007+.011*sq(d))*vHead;
-  vTint = vec4(hue, intensity*vHead*(.34+g)*uDust);
+  vTint = vec4(hue, intensity*vHead*.34*uDust);
 #else
   size = .009+.021*sq(d) + .027*pow(line,11.);
 #endif
@@ -428,7 +413,7 @@ void main() {
   vTint = vec4(hue,intensity*uDust*(.5+.5*uGlow));
 #endif
 }
-`,te=`varying vec4 vTint;
+`,E=`varying vec4 vTint;
 #ifdef BOULDER
 varying vec3 vWorld, vRock;
 #elif defined(STREAK)
@@ -458,7 +443,7 @@ void main() {
   gl_FragColor = vec4(vTint.rgb,vTint.a*glimmer);
 #endif
 }
-`,ne=`varying vec3 vWorld;
+`,ee=`varying vec3 vWorld;
 void main() {
   vec2 p = (transpose(uPlane)*vWorld).xz;
   float r = length(p);
@@ -477,16 +462,16 @@ void main() {
   vec3 c = mix(vec3(1.,.29,.047),vec3(.25,.36,.91),smoothstep(1.42,5.63,r+cloud.r));
   c += ivory*1.8*exp(-r*.76);
   c *= shadow(vWorld) * fade*(1.22-.61*smoothstep(3.,8.,r));
-  gl_FragColor = vec4(c,edge*nearEdge*disk*uDust*(1.-.58*gravity(vWorld)));
+  gl_FragColor = vec4(c,edge*nearEdge*disk*uDust);
 }
-`,{smoothstep:T,damp:E,lerp:D}=e,O=14,k=.34,re=2.05,ie=18.5,ae=22,A=5.2;function oe(e){let t=new Uint8Array(48**3*4);for(let n=0;n<t.length;n++)t[n]=e()*256;let n=new b(t,48,48,48);return n.wrapS=n.wrapT=n.wrapR=_,n.magFilter=n.minFilter=i,n.needsUpdate=!0,n}function se(e,t,n){let r=new h(1,t?12:n?20:29),i=r.attributes.position,a=t?72:194,o=[];for(let t=0;t<a;t++){let n=2*(t+e())/a-1,r=Math.sqrt(1-n*n),i=t*2.399963+.15*e();o.push(new s(Math.cos(i)*r,n,Math.sin(i)*r))}let c=[],l=[],u=[],f=new s,p=new s,m=new s,g=new s,_=new Map;function v(e,t,n,r){c.push(t.x*n,t.y*n,t.z*n),l.push(e.x,e.y,e.z),u.push(r)}function b(e){return Math.round(e.x*1024)*16777216+Math.round(e.y*1024)*4096+Math.round(e.z*1024)}function x(e,t,n){let r=b(t)+`:`+b(n),i=b(n)+`:`+b(t);_.get(i)?.cell===e?_.delete(i):_.set(r,{cell:e,v:t.clone(),w:n.clone()})}for(let e=0;e<i.count;e+=3){p.fromBufferAttribute(i,e),m.fromBufferAttribute(i,e+1),g.fromBufferAttribute(i,e+2),f.copy(p).add(m).add(g);let t=-1/0,n;for(let e of o){let r=e.dot(f);r>t&&(t=r,n=e)}v(n,p,1,0),v(n,m,1,0),v(n,g,1,0),v(n,g,.76,1),v(n,m,.76,1),v(n,p,.76,1),x(n,p,m),x(n,m,g),x(n,g,p)}for(let{cell:e,v:t,w:n}of _.values())v(e,n,1,1),v(e,t,1,1),v(e,t,.76,1),v(e,n,1,1),v(e,t,.76,1),v(e,n,.76,1);r.dispose();let S=new d;return S.setAttribute(`position`,new y(c,3)),S.setAttribute(`aCenter`,new y(l,3)),S.setAttribute(`aSide`,new y(u,1)),S}function j({aspect:i,mobile:_=!1,reduced:y=!1,preview:b=!1}){let j={speed:1,gravity:1,dust:1,glow:1,auto:!y&&!b},M={position:[0,0,O],target:[0,0,0],fov:27},N=b?.16:_?.48:1,P=3759;function F(){return P=Math.imul(1664525,P)+1013904223|0,(P>>>0)/4294967296}let I=new n,L=new s,R=new g,z=new n,B=new s(1,.32,.12).normalize(),V=new u,H=new u,U=new r,W=new t,G={uMap:{value:oe(F)},uTime:{value:0},uAge:{value:0},uView:{value:I},uWell:{value:L},uAxis:{value:B},uPlane:{value:V},uSpin:{value:H},uCore:{value:k},uRadius:{value:k},uMass:{value:0},uHeat:{value:1},uOcean:{value:0},uBurst:{value:0},uFlash:{value:0},uGlow:{value:1},uDust:{value:1},uScale:{value:1},uImpact:{value:R}},K=[];function q(e,t,n,r,i,a=!1){let o=new p({uniforms:G,vertexShader:x+n,fragmentShader:x+r,defines:{[e]:1,...b?{PREVIEW:1}:{}},transparent:!!i,depthWrite:!i,blending:i||0}),s=a?new f(t,o):new l(t,o);return s.name=e,s.frustumCulled=!1,s.renderOrder=K.length,K.push(s),s}let J=q(`NEBULA`,new c(2,2),`
+`,{smoothstep:D,damp:O,lerp:k}=e,A=14,j=.34,te=2.05,ne=18.5,re=22,ie=5.2;function ae(e){let t=new Uint8Array(48**3*4);for(let n=0;n<t.length;n++)t[n]=e()*256;let n=new b(t,48,48,48);return n.wrapS=n.wrapT=n.wrapR=_,n.magFilter=n.minFilter=i,n.needsUpdate=!0,n}function oe(e,t,n){let r=new h(1,t?12:n?20:29),i=r.attributes.position,a=t?72:194,o=[];for(let t=0;t<a;t++){let n=2*(t+e())/a-1,r=Math.sqrt(1-n*n),i=t*2.399963+.15*e();o.push(new s(Math.cos(i)*r,n,Math.sin(i)*r))}let c=[],l=[],u=[],f=new s,p=new s,m=new s,g=new s,_=new Map;function v(e,t,n,r){c.push(t.x*n,t.y*n,t.z*n),l.push(e.x,e.y,e.z),u.push(r)}function b(e){return Math.round(e.x*1024)*16777216+Math.round(e.y*1024)*4096+Math.round(e.z*1024)}function x(e,t,n){let r=b(t)+`:`+b(n),i=b(n)+`:`+b(t);_.get(i)?.cell===e?_.delete(i):_.set(r,{cell:e,v:t.clone(),w:n.clone()})}for(let e=0;e<i.count;e+=3){p.fromBufferAttribute(i,e),m.fromBufferAttribute(i,e+1),g.fromBufferAttribute(i,e+2),f.copy(p).add(m).add(g);let t=-1/0,n;for(let e of o){let r=e.dot(f);r>t&&(t=r,n=e)}v(n,p,1,0),v(n,m,1,0),v(n,g,1,0),v(n,g,.76,1),v(n,m,.76,1),v(n,p,.76,1),x(n,p,m),x(n,m,g),x(n,g,p)}for(let{cell:e,v:t,w:n}of _.values())v(e,n,1,1),v(e,t,1,1),v(e,t,.76,1),v(e,n,1,1),v(e,t,.76,1),v(e,n,.76,1);r.dispose();let S=new d;return S.setAttribute(`position`,new y(c,3)),S.setAttribute(`aCenter`,new y(l,3)),S.setAttribute(`aSide`,new y(u,1)),S}function M({aspect:i,mobile:_=!1,reduced:y=!1,preview:b=!1}){let M={speed:1,tilt:1,dust:1,glow:1,auto:!y&&!b},N={position:[0,0,A],target:[0,0,0],fov:27},P=b?.16:_?.48:1,F=3759;function I(){return F=Math.imul(1664525,F)+1013904223|0,(F>>>0)/4294967296}let L=new n,R=new n,se=new g,z=new n,B=new s(1,.32,.12).normalize(),V=new u,H=new u,U=new r,W=new t,G={uMap:{value:ae(I)},uTime:{value:0},uAge:{value:0},uView:{value:L},uAxis:{value:B},uPlane:{value:V},uSpin:{value:H},uCore:{value:j},uRadius:{value:j},uMass:{value:0},uHeat:{value:1},uOcean:{value:0},uBurst:{value:0},uFlash:{value:0},uGlow:{value:1},uDust:{value:1},uScale:{value:1},uImpact:{value:se}},K=[];function q(e,t,n,r,i,a=!1){let o=new p({uniforms:G,vertexShader:x+n,fragmentShader:x+r,defines:{[e]:1,...b?{PREVIEW:1}:{}},transparent:!!i,depthWrite:!i,blending:i||0}),s=a?new f(t,o):new l(t,o);return s.name=e,s.frustumCulled=!1,s.renderOrder=K.length,K.push(s),s}let J=q(`NEBULA`,new c(2,2),`
     varying vec2 vUv;
     void main() {
       vUv = uv;
       gl_Position = vec4(position.xy,0.,1.);
-    }`,S);J.material.depthTest=J.material.depthWrite=!1;let ce=q(`PLATES`,se(F,b,_),w,C),le=q(`MANTLE`,new m(1,56,36),w,C),ue=q(`MOON`,new m(1,36,22),w,C),de=q(`VAPOUR`,new c(22,22),`
+    }`,S);J.material.depthTest=J.material.depthWrite=!1;let ce=q(`PLATES`,oe(I,b,_),w,C),le=q(`MANTLE`,new m(1,56,36),w,C),ue=q(`MOON`,new m(1,36,22),w,C),de=q(`VAPOUR`,new c(22,22),`
     varying vec3 vWorld;
     void main() {
       vWorld = uPlane * vec3(position.x,0.,position.y);
       gl_Position = projectionMatrix*modelViewMatrix*vec4(vWorld,1.);
-    }`,ne,2);de.material.side=2,de.material.forceSinglePass=!0;function fe(e,t){let n=new Float32Array(4*Math.round(e*N));for(let e=0;e<n.length;e++)n[e]=F();return t?new a(n,4):new v(n,4)}function Y(e,t){let n=new d,r=fe(t,!1);return n.setAttribute(`aSeed`,r),n.setAttribute(`position`,r),q(e,n,ee,te,2,!0)}function pe(e,t,n,r){let i=new o;return i.index=t.index,i.setAttribute(`position`,t.attributes.position),i.setAttribute(`aSeed`,fe(n,!0)),i.instanceCount=i.attributes.aSeed.count,q(e,i,ee,te,r)}pe(`BOULDER`,new h(1,1),1430);let me=pe(`STREAK`,new c(1,1,6,1),2300,2);me.material.side=2,me.material.forceSinglePass=!0,Y(`DUST`,118e3);let he=Y(`EJECTA`,42e3),ge=Y(`IMPACT`,4200),X=b?15.6:y?ie:0,Z=X,Q=-1,$=10;function _e(){$=10}function ve(t,n){_e(),i=t,I.y=Math.max(6.65,5.85/t),I.x=t*I.y,M.fov=2*e.radToDeg(Math.atan(.5*I.y/O)),G.uScale.value=n/I.y/Math.sqrt(N)}function ye(e,t){z.set((e-.5)*I.x,(.5-t)*I.y),$=0}function be(){Q>=0||($<4&&z.lengthSq()>.1?B.set(z.x,z.y,.19*z.length()).normalize():B.set(1,.34,-.16).normalize(),Q=0)}function xe(e,t){let n=t*j.speed,r=!b&&X<ie;$+=t,(!y||j.auto||Q>=0||r)&&(Z+=n),Q>=0?(Q+=n,Q>=A&&(Q=-1,X=0)):(j.auto||r)&&(X+=n,X>=ae&&be());let a=Math.max(0,Q),o=T(a,2.38,A),s=T(X,.65,8.35),c=D(k,re,s),l=1-T(X,6.6,13.4),u=T(X,10.5,16.9),d=a>0?Math.exp(-((a-.83)**2)/.078):0,f=(1-T($,2.4,4.2))*j.gravity;L.x=E(L.x,z.x,7.8,t),L.y=E(L.y,z.y,7.8,t),L.z=E(L.z,f,4.6,t),G.uTime.value=Z,G.uAge.value=X,G.uMass.value=s*(1-o),G.uRadius.value=c;let p=c*(.991-.131*T(a,0,.33)+d*.09)*(1-T(a,1,2.91));G.uCore.value=Q<0?c:D(p,k,o),G.uHeat.value=D(l,1,o),G.uOcean.value=u*(1-o),G.uBurst.value=a,G.uFlash.value=d,G.uGlow.value=j.glow,G.uDust.value=j.dust;let m=D(.45,.23,G.uMass.value)+.043*Math.sin(Z*.49),h=.297+.076*Math.cos(.32*Z)+.16*(1-T(i,.4,1.3));V.setFromMatrix4(U.makeRotationFromEuler(W.set(m,0,h,`ZXY`))),H.setFromMatrix4(U.makeRotationFromEuler(W.set(.11,Z*.22,h,`ZXY`)));let g=Math.max(0,Math.min(5,Math.floor((X-.92)/1.29))),_=X-1.66-g*1.29,v=.252+Math.cos(g*4.921)*.43+g%2*Math.PI,x=.34+.24*Math.cos(g*3.43),S=Math.sqrt(1-x*x);R.set(Math.cos(v)*S,Math.sin(v)*S,x,Q<0?_:20),ge.visible=Q<0&&X>.92&&_<.55,le.visible=Q>=0,ce.visible=a<4.51,ue.visible=X>8.6&&a<2.8,he.visible=Q>=0}return ve(i,300),xe(0,0),{params:j,camera:M,background:131850,objects:K,resize:ve,update:xe,pulse:be,pointer:ye,leave:_e}}export{j as createCosmicBirth};
+    }`,ee,2);de.material.side=2,de.material.forceSinglePass=!0;function fe(e,t){let n=new Float32Array(4*Math.round(e*P));for(let e=0;e<n.length;e++)n[e]=I();return t?new a(n,4):new v(n,4)}function Y(e,t){let n=new d,r=fe(t,!1);return n.setAttribute(`aSeed`,r),n.setAttribute(`position`,r),q(e,n,T,E,2,!0)}function pe(e,t,n,r){let i=new o;return i.index=t.index,i.setAttribute(`position`,t.attributes.position),i.setAttribute(`aSeed`,fe(n,!0)),i.instanceCount=i.attributes.aSeed.count,q(e,i,T,E,r)}pe(`BOULDER`,new h(1,1),1430);let me=pe(`STREAK`,new c(1,1,6,1),2300,2);me.material.side=2,me.material.forceSinglePass=!0,Y(`DUST`,118e3);let he=Y(`EJECTA`,42e3),ge=Y(`IMPACT`,4200),X=b?15.6:y?ne:0,Z=X,Q=-1,$=10;function _e(){$=10}function ve(t,n){_e(),i=t,L.y=Math.max(6.65,5.85/t),L.x=t*L.y,N.fov=2*e.radToDeg(Math.atan(.5*L.y/A)),G.uScale.value=n/L.y/Math.sqrt(P)}function ye(e,t){z.set((e-.5)*L.x,(.5-t)*L.y),$=0}function be(){Q>=0||($<4&&z.lengthSq()>.1?B.set(z.x,z.y,.19*z.length()).normalize():B.set(1,.34,-.16).normalize(),Q=0)}function xe(e,t){let n=t*M.speed,r=!b&&X<ne;$+=t,(!y||M.auto||Q>=0||r)&&(Z+=n),Q>=0?(Q+=n,Q>=ie&&(Q=-1,X=0)):(M.auto||r)&&(X+=n,X>=re&&be());let a=Math.max(0,Q),o=D(a,2.38,ie),s=D(X,.65,8.35),c=k(j,te,s),l=1-D(X,6.6,13.4),u=D(X,10.5,16.9),d=a>0?Math.exp(-((a-.83)**2)/.078):0;G.uTime.value=Z,G.uAge.value=X,G.uMass.value=s*(1-o),G.uRadius.value=c;let f=c*(.991-.131*D(a,0,.33)+d*.09)*(1-D(a,1,2.91));G.uCore.value=Q<0?c:k(f,j,o),G.uHeat.value=k(l,1,o),G.uOcean.value=u*(1-o),G.uBurst.value=a,G.uFlash.value=d,G.uGlow.value=M.glow,G.uDust.value=M.dust;let p=(1-D($,1.7,3.8))*M.tilt*(y?.45:1),m=$<1.7?4.8:2.4;R.x=O(R.x,p*Math.tanh(3*z.x/L.x),m,t),R.y=O(R.y,p*Math.tanh(3*z.y/L.y),m,t);let h=k(.45,.23,G.uMass.value)+.043*Math.sin(Z*.49),g=R.y<0?(h-.09)*Math.tanh(R.y*1.22):.23*R.y,_=.26*R.x,v=h+g,x=.297+.076*Math.cos(.32*Z)+.16*(1-D(i,.4,1.3))+_;V.setFromMatrix4(U.makeRotationFromEuler(W.set(v,0,x,`ZXY`))),H.setFromMatrix4(U.makeRotationFromEuler(W.set(.11+g,Z*.22,x,`ZXY`)));let S=Math.max(0,Math.min(5,Math.floor((X-.92)/1.29))),C=X-1.66-S*1.29,w=.252+Math.cos(S*4.921)*.43+S%2*Math.PI,T=.34+.24*Math.cos(S*3.43),E=Math.sqrt(1-T*T);se.set(Math.cos(w)*E,Math.sin(w)*E,T,Q<0?C:20),ge.visible=Q<0&&X>.92&&C<.55,le.visible=Q>=0,ce.visible=a<4.51,ue.visible=X>8.6&&a<2.8,he.visible=Q>=0}return ve(i,300),xe(0,0),{params:M,camera:N,background:131850,objects:K,resize:ve,update:xe,pulse:be,pointer:ye,leave:_e}}export{M as createCosmicBirth};
