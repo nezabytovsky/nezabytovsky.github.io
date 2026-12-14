@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html hidden data-archive="particles" lang="en" class="page-home">
+<head>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Home · Glow — VFX Artist</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    .classic-links {
+      position: fixed;
+      inset: auto clamp(16px, 3vw, 32px) max(10px, env(safe-area-inset-bottom));
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .classic-links a {
+      margin: 0;
+      padding: 14px 0;
+      pointer-events: auto;
+      color: var(--on-primary-mute);
+      font-size: 13px;
+      text-decoration: none;
+      text-shadow: 0 1px 5px var(--canvas-night);
+    }
+    .classic-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+    @media (max-width: 520px) {
+      #overlay-subtitle-1 { margin-top: max(10vh, 96px); }
+    }
+    @media (max-width: 380px) {
+      #overlay-subtitle-1 { margin-top: max(10vh, 120px); }
+    }
+    @media (max-height: 700px) {
+      #overlay-btn-group { margin-top: auto; margin-bottom: max(72px, 12vh); }
+    }
+    @media (max-height: 640px) and (min-width: 521px) {
+      #overlay-subtitle-1 { margin-top: 76px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/classic-home-CWJbUfJo.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/nav-BefmWPu2.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-zJ_50EbN.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DQSrngZX.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="overlay">
+    <p id="overlay-subtitle-1" class="overlay-subtitle">Interactive portfolio</p>
+    <h1 id="overlay-subtitle-2" class="overlay-subtitle">Alexander Nezabytovsky</h1>
+    <div id="overlay-btn-group" class="btn-group">
+      <a href="/about.html" class="btn-ghost-pill">EXPLORE <svg class="arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+    </div>
+  </main>
+  <nav class="classic-links" aria-label="Compare homepages">
+    <a class="page-back" href="/archive.html#classic-home">← Archive</a>
+    <a href="/">Current homepage →</a>
+  </nav>
+</body>
+</html>
