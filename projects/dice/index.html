@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html hidden data-projects="app" lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dice Roller | Skill Check</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/projects/dice-CEhY_hqt.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/section-access-CzX6gOax.js">
+  <link rel="stylesheet" crossorigin href="/assets/dice-Dk47DJf0.css">
+</head>
+<body>
+
+    <header class="dice-nav">
+        <a href="/projects.html" lang="en">← Projects</a>
+        <button id="lang-toggle-btn" class="lang-btn">RU</button>
+    </header>
+
+    <!-- ==========================================
+         ИНТЕРФЕЙС ПРИЛОЖЕНИЯ
+         ========================================== -->
+    <main class="dice-app">
+
+        <div class="dice-intro">
+            <h1 data-i18n="title">Skill Check</h1>
+            <p data-i18n="subtitle">Build your dice pool, set parameters, and roll!</p>
+        </div>
+
+        <!-- ЛЕВАЯ КОЛОНКА: Настройки -->
+        <div class="dice-column">
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2 data-i18n="paramTitle">1. Roll Parameters</h2>
+                    <label class="dc-toggle">
+                        <span data-i18n="withTarget">TARGET DC</span>
+                        <div class="switch">
+                            <input type="checkbox" id="mode-toggle">
+                            <div class="toggle-bg"></div>
+                            <div class="toggle-dot"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="parameters">
+                    <div inert id="dc-container">
+                        <label for="input-dc" data-i18n="targetDc">Target (DC)</label>
+                        <div class="stepper">
+                            <button data-step="-1" aria-controls="input-dc">-</button>
+                            <input type="number" id="input-dc" value="13" class="fantasy-input" min="1" max="100">
+                            <button data-step="1" aria-controls="input-dc">+</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="input-mod" data-i18n="modifier">Modifier (+/-)</label>
+                        <div class="stepper">
+                            <button data-step="-1" aria-controls="input-mod">-</button>
+                            <input type="number" id="input-mod" value="0" class="fantasy-input">
+                            <button data-step="1" aria-controls="input-mod">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conditions">
+                    <label data-i18n="specialCond">Special Conditions</label>
+                    <div class="modes">
+                        <button aria-pressed="true" id="btn-mode-normal" data-i18n="modeNormal" data-mode="normal">NORMAL</button>
+                        <button aria-pressed="false" id="btn-mode-adv" data-i18n="modeAdv" data-mode="adv">ADVANTAGE</button>
+                        <button aria-pressed="false" id="btn-mode-dis" data-i18n="modeDis" data-mode="dis">DISADVANTAGE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel grow">
+                <h2 data-i18n="addDiceTitle" class="panel-heading">2. Add Dice</h2>
+
+                <div class="dice-grid">
+                    <button data-sides="4" data-color="#ef4444" class="btn-dice">d4</button>
+                    <button data-sides="6" data-color="#f97316" class="btn-dice">d6</button>
+                    <button data-sides="8" data-color="#84cc16" class="btn-dice">d8</button>
+                    <button data-sides="10" data-color="#3b82f6" class="btn-dice">d10</button>
+                    <button data-sides="12" data-color="#eab308" class="btn-dice">d12</button>
+                    <button data-sides="20" data-color="#a855f7" class="btn-dice">d20</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА: Текущий Пул и Действие -->
+        <div class="dice-column">
+            <div class="panel grow">
+                <div class="panel-heading">
+                    <h2 data-i18n="yourRollTitle">3. Your Roll</h2>
+                    <button data-i18n="clear" id="clear-pool">Clear</button>
+                </div>
+
+                <div id="dice-pool-container">
+                    <p id="empty-pool-text" data-i18n="emptyPool" class="empty">Select dice to add to your roll.</p>
+                </div>
+
+                <button id="btn-roll" disabled class="btn-action">
+                    <span data-i18n="rollBtn">Roll Dice</span>
+                    <span id="roll-formula-hint">Waiting for dice pool...</span>
+                </button>
+            </div>
+
+            <!-- БЛОК 4: ИСТОРИЯ БРОСКОВ -->
+            <div class="panel history">
+                <div class="panel-heading">
+                    <h2 data-i18n="historyTitle">4. Roll History</h2>
+                    <button data-i18n="clearHistory" id="clear-history">Clear</button>
+                </div>
+
+                <div id="history-container">
+                    <p id="empty-history-text" data-i18n="emptyHistory" class="empty">History is empty...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         HTML ОВЕРЛЕЙ АНИМАЦИИ
+         ========================================== -->
+    <div id="dice-overlay" class="modal hidden opacity-0">
+
+        <div id="dice-target-container" style="text-shadow: 1px 1px 3px black;">
+            <span data-i18n="overlayTarget">Target (DC):</span> <span id="dice-target-value">15</span>
+        </div>
+
+        <div id="dice-render-container">
+            <!-- Кубики генерируются здесь -->
+        </div>
+
+        <div id="dice-modifiers" style="text-shadow: 1px 1px 3px black;"></div>
+
+        <div class="results">
+            <div id="dice-total-wrap" class="opacity-0" style="text-shadow: 1px 1px 3px black;">
+                <span data-i18n="overlayTotal">Total:</span> <span id="dice-total-value">20</span>
+            </div>
+            <div id="dice-status-text" style="text-shadow: 2px 2px 10px black, 0 0 20px currentColor;"></div>
+        </div>
+
+        <div id="close-overlay-wrapper" class="btn-expand-wrapper">
+            <div class="btn-expand-inner">
+                <button id="close-overlay-btn" data-i18n="continueBtn">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         HTML КАСТОМНОГО АЛЕРТА
+         ========================================== -->
+    <div id="custom-alert" class="modal hidden opacity-0">
+        <div id="custom-alert-box">
+            <h3 data-i18n="alertTitle">Warning!</h3>
+            <p id="custom-alert-msg">Maximum of 10 dice per roll!</p>
+            <button id="close-alert" data-i18n="okBtn">Got it</button>
+        </div>
+    </div>
+
+</body>
+</html>

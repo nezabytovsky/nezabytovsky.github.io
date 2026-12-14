@@ -3,35 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Video work by Alexander Nezabytovsky — real-time visual effects, shaders and motion." />
   <meta name="theme-color" content="#050510" />
   <title>Portfolio — Alexander Nezabytovsky</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="module" crossorigin src="/assets/portfolio-BNI8OcCx.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/nav-Cm9exzt3.js">
-  <link rel="modulepreload" crossorigin href="/assets/three.module-CgB8PgLo.js">
-  <link rel="modulepreload" crossorigin href="/assets/portfolio-bg-DxgavqYu.js">
-  <link rel="stylesheet" crossorigin href="/assets/nav-yR-yiPKa.css">
-  <link rel="stylesheet" crossorigin href="/assets/portfolio-fkwlGOkk.css">
+  <script type="module" crossorigin src="/assets/portfolio-CR98QVKP.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/section-access-CzX6gOax.js">
+  <link rel="modulepreload" crossorigin href="/assets/preload-helper-zJ_50EbN.js">
+  <link rel="modulepreload" crossorigin href="/assets/archive-catalog-Dh2Tgw8G.js">
+  <link rel="modulepreload" crossorigin href="/assets/nav-uEXP8m6O.js">
+  <link rel="stylesheet" crossorigin href="/assets/nav-DVgAsJ2g.css">
+  <link rel="stylesheet" crossorigin href="/assets/portfolio-COIfUrs5.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alexander Nezabytovsky · Real-Time VFX">
+  <meta property="og:url" content="https://nezabytovsky.github.io/portfolio.html">
+  <meta property="og:title" content="Portfolio · Selected Work | Alexander Nezabytovsky">
+  <meta property="og:description" content="Explore real-time VFX by Alexander Nezabytovsky. Watch Unity showcases and try interactive shaders and particle scenes in your browser.">
+  <meta property="og:image" content="https://nezabytovsky.github.io/og/portfolio.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="A faceted crystal shield, red and white koi in a teal pond and a glass butterfly breaking apart.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Explore real-time VFX by Alexander Nezabytovsky. Watch Unity showcases and try interactive shaders and particle scenes in your browser.">
 </head>
 <body class="page-portfolio">
   <a class="portfolio-skip" href="#portfolio-main">Skip to work</a>
   <div id="site-nav"></div>
   <main class="portfolio-shell" id="portfolio-main">
     <header class="portfolio-intro">
-      <p class="portfolio-eyebrow">Alexander Nezabytovsky / Video collection</p>
+      <p class="portfolio-eyebrow">Alexander Nezabytovsky / Technical Artist</p>
       <h1>Portfolio<span aria-hidden="true">.</span></h1>
-      <div class="portfolio-intro-line">
-        <p>Real-time VFX, shaders &amp; motion.</p>
-        <span>Selected video work</span>
-      </div>
+      <p class="portfolio-subtitle">Selected work across real-time VFX, shaders and interactive experiences.</p>
     </header>
-    <div class="portfolio-grid" id="portfolio-grid"></div>
-    <noscript><p class="portfolio-empty">Enable JavaScript to browse the video collection.</p></noscript>
+    <div class="portfolio-toolbar">
+      <nav class="portfolio-filters" aria-label="Filter work"></nav>
+      <div class="portfolio-view">
+        <span class="portfolio-count" role="status"></span>
+        <div class="portfolio-layout" role="group" aria-label="Card layout">
+          <button type="button" data-layout="large" aria-label="Large cards with descriptions" title="Large cards with descriptions" aria-pressed="true" aria-controls="portfolio-grid">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+              <rect x="2" y="2" width="7" height="7" rx="1.5"/>
+              <rect x="11" y="2" width="7" height="7" rx="1.5"/>
+              <rect x="2" y="11" width="7" height="7" rx="1.5"/>
+              <rect x="11" y="11" width="7" height="7" rx="1.5"/>
+            </svg>
+          </button>
+          <button type="button" data-layout="compact" aria-label="Compact cards" title="Compact cards" aria-pressed="false" aria-controls="portfolio-grid">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid" data-layout="large"></div>
+    <noscript><p class="portfolio-empty">Enable JavaScript to browse the portfolio.</p></noscript>
     <footer class="portfolio-footer">
       <span>More to explore</span>
       <a href="/particles.html">Interactive particles</a>
       <a href="/shaders.html">Shader experiments</a>
+      <a href="/about.html">About Me</a>
     </footer>
   </main>
 </body>

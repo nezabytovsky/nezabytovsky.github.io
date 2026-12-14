@@ -1,7 +1,8 @@
 # Portfolio media
 
-The video gallery lives at `/portfolio.html`. Its display order and content come
-from `src/projects-data.js`. There is no separate HTML card to maintain.
+The portfolio at `/portfolio.html` opens on All. The video order comes from
+`src/projects-data.js`. Edit the ordered list of work IDs in `src/portfolio-catalog.js`
+to change the selection at `/portfolio.html?tag=featured`.
 
 ## Add a video
 
@@ -19,8 +20,9 @@ from `src/projects-data.js`. There is no separate HTML card to maintain.
 
 3. Copy the printed entry into the `projects` array in `src/projects-data.js`.
    Set a readable `title`, optional `description`, `year`, and `tag` array.
-4. Open Portfolio and check the cover on desktop/mobile, playback and sound.
-   The cover is cropped to 4:3; the player preserves the full video frame.
+4. Open `/portfolio.html` and check the cover on desktop and mobile,
+   playback and sound. Large cards use a 4:3 crop and show the description.
+   Compact cards use a 16:10 crop and hide the description. The player shows the full frame.
    Use `posterPosition: '50% 35%'` if the cover needs different framing.
 
 Example:
@@ -39,9 +41,13 @@ Example:
 },
 ```
 
-Only covers load in the gallery; video downloads begin when a visitor opens a
-work. Missing covers use a neutral fallback. The viewer provides native playback
-controls, Previous/Next, Escape to close, and keyboard focus restoration.
+Only covers load initially. For a silent hover preview, place a short H.264
+clip at `src/portfolio-previews/<id>.mp4`. Aim for 3–5 seconds, 640 × 400,
+no audio, and fast start. Use `previewPosition` to frame a portrait clip.
+The grid loads one preview at a time on mouse hover or keyboard focus.
+Reduced motion and data saver keep covers still. Opening a video loads the
+full file with native controls. Previous and Next stay within the active
+filter. Escape closes the viewer and restores keyboard focus.
 
 To link directly to a work, use `/portfolio.html?work=<id>`, where `<id>` is its
 entry's unique id (for example, `shaders-reel-2026`). The link opens that work in
@@ -50,8 +56,8 @@ the player; closing it returns to the gallery.
 ## Custom gallery covers
 
 Set `cover: '/projects/my-custom-cover.jpg'` on any project to use a separate
-gallery image, including projects with several videos. A 4:3 image fits the
-card without cropping. `posterPosition` controls the crop for other ratios.
+gallery image, including projects with several videos. Keep the subject
+in frame for both 4:3 and 16:10. Adjust the crop with `posterPosition`.
 The video's `poster` still appears in the player and clip selector; omitting
 `cover` preserves the default cover from the first video's poster or image.
 
