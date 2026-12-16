@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/portfolio-bg-CeZy_lm6.js","assets/portfolio-bg-DxgavqYu.js","assets/three.module-CgB8PgLo.js"])))=>i.map(i=>d[i]);
+import"./section-access-CzX6gOax.js";import{t as e}from"./nav-D0UWPB1R.js";/* empty css                  */matchMedia(`(prefers-reduced-motion: reduce)`).matches||e(()=>import(`./portfolio-bg-CeZy_lm6.js`),__vite__mapDeps([0,1,2]));
